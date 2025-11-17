@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Reliable 8×8 Chessboard (rows method)</title>
+<style>
+  /* Page reset + centering for presentation */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f3f3;
+    font-family: system-ui, Arial, sans-serif;
+  }
+
+  /* Board wrapper — frame + fixed size (8 × 100px = 800px) */
+  .board {
+    width: 800px;
+    border: 8px solid #333;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+  }
+
+  /* Each row is a grid of 8 columns (keeps row-local nth-child logic simple) */
+  .row {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr); /* equal columns */
+    gap: 0;
+  }
+
+  /* Each square is forced to be square by using a padding-trick:
+     width is determined by column; padding-top equals width to force a 1:1 aspect ratio.
+     This is responsive friendly and avoids relying on explicit px sizes. */
+  .square {
+    position: relative;        /* for absolutely-positioning inner content if needed */
+    width: 100%;               /* fills the grid cell */
+    padding-top: 100%;         /* makes the cell height equal to its width -> perfect square */
+  }
+
+  /* Use an absolutely positioned pseudo-content to paint the square background */
+  .square::before {
+    content: "";
+    position: absolute;
+    inset: 0;                  /* fill the square exactly */
+  }
+
+  /* Row-based alternation:
+     - For odd-numbered rows (1,3,5,7) we want: light, dark, light, dark...
+     - For even-numbered rows (2,4,6,8) we want: dark, light, dark, light...
+     We implement that by styling .row:nth-child(odd/even) and then the .square:nth-child(odd/even) inside it.
+  */
+
+  /* Colors for the board */
+  :root {
+    --light: #f0d9b5;
+    --dark:  #b58863;
+  }
+
+  /* Odd rows: odd squares light, even squares dark */
+  .row:nth-child(odd) .square:nth-child(odd)::before  { background: var(--light); }
+  .row:nth-child(odd) .square:nth-child(even)::before { background: var(--dark);  }
+
+  /* Even rows: odd squares dark, even squares light */
+  .row:nth-child(even) .square:nth-child(odd)::before  { background: var(--dark);  }
+  .row:nth-child(even) .square:nth-child(even)::before { background: var(--light); }
+
+  /* Optional small polish so tiles sit flush (no gaps) */
+  .row { margin: 0; }
+</style>
+</head>
+<body>
+
+  <div class="board" aria-hidden="true">
+    <!-- 8 rows, each row contains 8 squares -->
+    <div class="row">
+      <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+      <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+    </div>
+
+    <div class="row">
+      <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+      <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+    </div>
+
+    <div class="row">
+      <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+      <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+    </div>
+
+    <div class="row">
+      <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+      <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+    </div>
+
+    <div class="row">
+      <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+      <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+    </div>
+
+    <div class="row">
+      <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+      <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+    </div>
+
+    <div class="row">
+      <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+      <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+    </div>
+
+    <div class="row">
+      <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+      <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+    </div>
+  </div>
+
+</body>
+</html>
